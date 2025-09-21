@@ -12,20 +12,14 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        User::factory()->create();
         /**
-         * First way
+         * create: generate data and insert it into database.
          */
-        User::factory()->create([
-            'email_verified_at' => now(),
-            'is_admin' => 1,
-        ]);
-
+        User::factory()->make();
         /**
-         * Second way
+         * make: generate data but not insert it into database.
+         * so you make use insert OR create function to insert it into database.
          */
-        User::factory()->state([
-            'email_verified_at' => now(),
-            'is_admin' => 0,
-        ])->create();
     }
 }
