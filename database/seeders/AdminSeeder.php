@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Database\Factories\AdminFactory;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Seeder;
 
 class AdminSeeder extends Seeder
@@ -12,6 +12,6 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        AdminFactory::new()->count(2)->create();
+        UserFactory::new()->admin()->unverified()->count(2)->create();
     }
 }
