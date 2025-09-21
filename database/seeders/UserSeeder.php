@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Database\Factories\UserFactory;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
@@ -12,6 +12,20 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        UserFactory::new()->trashed()->count(2)->create();
+        /**
+         * First way
+         */
+        User::factory()->create([
+            'email_verified_at' => now(),
+            'is_admin' => 1,
+        ]);
+
+        /**
+         * Second way
+         */
+        User::factory()->state([
+            'email_verified_at' => now(),
+            'is_admin' => 0,
+        ])->create();
     }
 }
