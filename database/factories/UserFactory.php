@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -41,29 +40,5 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
-    }
-
-    /**
-     * Indicate that the model's is_admin should be 1.
-     */
-    public function admin(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_admin' => 1,
-            'email_verified_at' => now(),
-        ]);
-    }
-
-    /**
-     * Configure the model factory.
-     */
-    public function configure(): static
-    {
-        return $this->afterMaking(function (User $user) {
-            dump('Users data already generated but not add to database. && the same behavior at function make');
-            sleep(10);
-        })->afterCreating(function (User $user) {
-            dump('Users data already generated and add to database. && the same behavior at function create');
-        });
     }
 }
